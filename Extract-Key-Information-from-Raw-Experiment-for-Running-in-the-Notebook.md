@@ -13,7 +13,16 @@ import os
 experiment_folder = "<<REPLACE>>"
 number_stacks = len([o for o in os.listdir(experiment_folder) 
                     if o.startswith('Stack')])
-csv_out = open('periods.csv', 'w')
+
+# Make Folders
+try:
+    os.rmdir("local-data")
+    os.mkdir("local-data")
+except:
+    os.makedirs("local-data", exist_ok=True)
+
+# periods.csv
+csv_out = open(os.path.join("local-data","periods.csv"), 'w')
 csv_out.write("Stack, Period, DriftX, DriftY, Prospective\n")
 
 # Collate period information
@@ -27,11 +36,6 @@ for stack in range(1, number_stacks+1):
 csv_out.close()
 
 # Copy Period Files
-try:
-    os.rmdir("local-data")
-    os.mkdir("local-data")
-except:
-    os.makedirs("local-data", exist_ok=True)
 for stack in range(1, number_stacks+1):
     r = glob.glob(os.path.join(experiment_folder,"Stack {0:04d}/ref*/*.tif".format(stack)))[-1]
     shutil.copyfile(r, "local-data/reference{0:04d}.tif".format(stack))
