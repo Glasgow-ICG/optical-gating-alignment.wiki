@@ -23,7 +23,7 @@ except:
 
 # periods.csv
 csv_out = open(os.path.join("local-data","periods.csv"), 'w')
-csv_out.write("Stack, Period, DriftX, DriftY, Prospective\n")
+csv_out.write("Stack, Period, DriftX, DriftY, Live\n")
 
 # Collate period information
 for stack in range(1, number_stacks+1):
